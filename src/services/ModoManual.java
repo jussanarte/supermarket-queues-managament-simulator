@@ -10,23 +10,24 @@ import java.util.Scanner;
  * @author juuhl
  */
 public class ModoManual {
-    public void executar(){
-      Scanner read = new Scanner(System.in);
-      Simulacao s;
+    public Simulacao executar(Simulacao s, Scanner read){
       int opcao;
-      System.out.println("--------------------------------------------");
-      System.out.println("INICIALIZANDO MODO MANUAL");
-      System.out.println("--------------------------------------------");
-      System.out.print("Digite o numero de caixas (por padrao sao 4): ");
-      int numcaixas = read.nextInt();
-      System.out.print("Digite o tempo de atendimento por produto (por padrao sao 5s): ");
-      int tempoPorProduto = read.nextInt();
       
-      if(tempoPorProduto <= 0 || numcaixas <= 0){
-          System.out.println("Gerando Simulacao padrao...");
-          s = new Simulacao();
-      }else{
-          s = new Simulacao(numcaixas, tempoPorProduto);
+      if (s == null) {
+          System.out.println("--------------------------------------------");
+          System.out.println("INICIALIZANDO MODO MANUAL");
+          System.out.println("--------------------------------------------");
+          System.out.print("Digite o numero de caixas (por padrao sao 4): ");
+          int numcaixas = read.nextInt();
+          System.out.print("Digite o tempo de atendimento por produto (por padrao sao 5s): ");
+          int tempoPorProduto = read.nextInt();
+          
+          if(tempoPorProduto <= 0 || numcaixas <= 0){
+              System.out.println("Gerando Simulacao padrao...");
+              s = new Simulacao();
+          }else{
+              s = new Simulacao(numcaixas, tempoPorProduto);
+          }
       }
      
       do{
@@ -79,6 +80,7 @@ public class ModoManual {
           }
           
       }while(opcao != 0);
-        
+      
+      return s;
     }
 }

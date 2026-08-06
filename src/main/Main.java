@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package main;
+import entities.*;
 import services.*;
 import java.util.Scanner;
 /**
@@ -16,6 +17,22 @@ public class Main {
     public static void main(String[] args) {
         Scanner read = new Scanner(System.in);
         int opcao;
+        Simulacao simulacao = null;
+        
+        //Le a informacao do suporte de dados no inicio da execucao
+        if(Persistencia.existeSimulacaoGuardada()){
+            System.out.print("Foi encontrada uma simulacao anterior. Deseja continua-la? (1 - Sim, 0 - Nova): ");
+            int continuar = read.nextInt();
+            if(continuar == 1){
+                try{
+                    simulacao = Persistencia.carregar();
+                    System.out.println("Simulacao anterior carregada com sucesso.\n");
+                }catch(Exception e){
+                    System.err.println("Nao foi possivel carregar a simulacao anterior. Iniciando uma nova.\n");
+                    simulacao = null;
+                }
+            }
+        }
         
         do{
             System.out.println("\n--------------------------------------------");
@@ -30,22 +47,27 @@ public class Main {
             
             switch(opcao){
                 case 0 -> {
+                    //Salvaguarda os dados quando o programa termina
+                    if(simulacao != null){
+                        try{
+                            Persistencia.gravar(simulacao);
+                            System.out.println("\nDados guardados com sucesso.");
+                        }catch(Exception e){
+                            System.err.println("\nNao foi possivel guardar os dados.");
+                        }
+                    }
                     System.out.println("\nEncerrando Simulacao...");
-                    System.exit(0);
                 }
                 case 1 -> {
                     ModoManual m = new ModoManual();
-                    m.executar();
+                    simulacao = m.executar(simulacao, read);
                 }
                 case 2 -> {
+                    ModoAutomatico m = new ModoAutomatico();
+                    simulacao = m.executar(simulacao, read);
                 }
                 default -> System.out.println("Opcao Invalida! Tente novamente.");
             }
         }while(opcao != 0);
-       
-        
-        
-        
     }
-    
 }

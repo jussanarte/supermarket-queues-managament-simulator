@@ -36,6 +36,23 @@ public class Simulacao {
            caixas.add(new Caixa());
         }
     }
+    //Para Simulacao Padronizada no Modo Automatico
+    public Simulacao(int numeroCaixas, int tempoDeAtendimentoPorProdutoEmSegundos, int intervaloMaximoEntreClientes) {
+        this.caixas = new ArrayList<>();
+        this.tempoDeAtendimentoPorProdutoEmSegundos = tempoDeAtendimentoPorProdutoEmSegundos;
+        this.intervaloMaximoEntreClientes = intervaloMaximoEntreClientes;
+        this.numeroCaixas = numeroCaixas;
+        for(int i = 0; i < this.numeroCaixas; i++){
+           caixas.add(new Caixa());
+        }
+    }
+    //Construtor de restauro (usado ao carregar dados de simulacoes anteriores)
+    public Simulacao(ArrayList<Caixa> caixasRestauradas, int tempoDeAtendimentoPorProdutoEmSegundos, int intervaloMaximoEntreClientes) {
+        this.caixas = new ArrayList<>(caixasRestauradas);
+        this.numeroCaixas = this.caixas.size();
+        this.tempoDeAtendimentoPorProdutoEmSegundos = tempoDeAtendimentoPorProdutoEmSegundos;
+        this.intervaloMaximoEntreClientes = intervaloMaximoEntreClientes;
+    }
 
     //GETTERS
     public int getTempoDeAtendimentoPorProdutoEmSegundos() {

@@ -27,6 +27,19 @@ public class Caixa {
         this.tempoTotalDeAtendimentoEmSegundos = 0;
         this.tempoRestanteClienteTopo = 0;
     }
+
+    //Construtor de restauro (usado ao carregar dados de simulacoes anteriores)
+    public Caixa(int caixaID, int numeroClientesAtendidos, int tempoTotalDeAtendimentoEmSegundos, int tempoRestanteClienteTopo){
+        this.caixaID = caixaID;
+        this.numeroClientesAtendidos = numeroClientesAtendidos;
+        this.tempoTotalDeAtendimentoEmSegundos = tempoTotalDeAtendimentoEmSegundos;
+        this.tempoRestanteClienteTopo = tempoRestanteClienteTopo;
+        atualizarTempoMedio();
+    }
+    
+    public static void setContadorID(int valor) {
+        contadorID = valor;
+    }
  
     //GETTERS
     public int getCaixaID() {

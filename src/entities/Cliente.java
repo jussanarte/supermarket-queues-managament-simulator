@@ -20,6 +20,17 @@ public class Cliente {
         tempoTotalAtendimento = produtosNoCarrinho * tempoPorProdutos; 
     }
     
+    //Construtor de restauro (usado ao carregar dados de simulacoes anteriores)
+    public Cliente(int idCliente, int produtosNoCarrinho, int tempoTotalAtendimento) {
+        this.idCliente = idCliente;
+        this.produtosNoCarrinho = produtosNoCarrinho;
+        this.tempoTotalAtendimento = tempoTotalAtendimento;
+    }
+    
+    public static void setContadorID(int valor) {
+        contadorID = valor;
+    }
+    
     //GETTERS
     public int getIdCliente() {
         return idCliente;
